@@ -13,14 +13,14 @@ The quickest way to implementing the use case is to allow passing a post permali
 
 1. Create a library from this code with an API that is similar to the command line options (keep in mind, with the below, I'm coming from Java land)
   * `Iterable<Post> getGroupPosts(String groupId, int numPosts)`
-  * `Iterable<Post> getPagePosts(String groupId, int numPosts)`
+  * `Iterable<Post> getPagePosts(String pageId, int numPosts)`
 2. Add the following API calls
-  * `Promise<Post> getPost(String groupId, String postId)`(and maybe overload that with passing in permalink)
-  * `void monitorPost(String groupId, String postId, ChangeCallback c)`
+  * `Promise<Post> getPost(int postId)`(and maybe overload that with passing in permalink)
+  * `void monitorPost(int postId, int checkFrequency, ChangeCallback c)`
 Where `ChangeCallback` is a callback function accepting an object describing the change made.  Maybe just 
 > {
 >   uniquePostId: "somethingsomething",
 >   newPostContent: (DOM node or whatever)
 > }
-3. Write another application that accepts a --watchpoll argument and uses this library, namely the `monitorPost` call, to get updates on a post containing poll and parse said poll to extract the needed information
+3. Write another application that accepts a --watchpoll argument and uses this library, namely the `monitorPost` call, to get updates on a post containing a poll, and parse said poll post to extract the information needed for vote change report
 4. Maybe support monitoring groups with a callback function that receives a list of posts, but that sounds potentially problematic given that you have to scroll to get all of the content (I believe)
